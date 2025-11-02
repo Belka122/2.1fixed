@@ -1,0 +1,42 @@
+<Window x:Class="WpfCatalogApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:WpfCatalogApp.ViewModels"
+        mc:Ignorable="d"
+        Title="{DynamicResource App_Title}" Height="500" Width="820" WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+    <DockPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Background="{StaticResource PrimaryBrush}">
+            <TextBlock Text="  Massiivide kataloog  " Foreground="White" FontSize="18" VerticalAlignment="Center" Margin="8"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Margin="8" DockPanel.Dock="Top">
+            <Label Content="{DynamicResource Lbl_Filter}" VerticalAlignment="Center"/>
+            <TextBox Width="240" Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}"/>
+            <ComboBox Width="160" SelectedValue="{Binding FilterColumn}" SelectedValuePath="Tag">
+                <ComboBoxItem Content="Tüüp" Tag="Type"/>
+                <ComboBoxItem Content="Nimi" Tag="Name"/>
+                <ComboBoxItem Content="Väli 1" Tag="Field1"/>
+                <ComboBoxItem Content="Väli 2" Tag="Field2"/>
+                <ComboBoxItem Content="Aasta" Tag="Year"/>
+            </ComboBox>
+            <Button Content="{DynamicResource Btn_Add}" Click="Add_Click"/>
+            <Button Content="{DynamicResource Btn_Edit}" Click="Edit_Click"/>
+            <Button Content="{DynamicResource Btn_Remove}" Click="Remove_Click"/>
+        </StackPanel>
+
+        <DataGrid ItemsSource="{Binding View}" x:Name="Grid" IsReadOnly="True" CanUserSortColumns="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Tüüp" Binding="{Binding Type}"/>
+                <DataGridTextColumn Header="Nimi" Binding="{Binding Name}" SortMemberPath="Name"/>
+                <DataGridTextColumn Header="Väli 1" Binding="{Binding Field1}" SortMemberPath="Field1"/>
+                <DataGridTextColumn Header="Väli 2" Binding="{Binding Field2}" SortMemberPath="Field2"/>
+                <DataGridTextColumn Header="Aasta" Binding="{Binding Year}" SortMemberPath="Year"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

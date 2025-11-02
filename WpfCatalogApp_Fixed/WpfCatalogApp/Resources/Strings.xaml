@@ -1,0 +1,8 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <sys:String x:Key="App_Title" xmlns:sys="clr-namespace:System;assembly=mscorlib">Massiivide Kataloog</sys:String>
+    <sys:String x:Key="Btn_Add" xmlns:sys="clr-namespace:System;assembly=mscorlib">Lisa rida</sys:String>
+    <sys:String x:Key="Btn_Edit" xmlns:sys="clr-namespace:System;assembly=mscorlib">Muuda</sys:String>
+    <sys:String x:Key="Btn_Remove" xmlns:sys="clr-namespace:System;assembly=mscorlib">Eemalda rida</sys:String>
+    <sys:String x:Key="Lbl_Filter" xmlns:sys="clr-namespace:System;assembly=mscorlib">Otsing / filter</sys:String>
+</ResourceDictionary>
